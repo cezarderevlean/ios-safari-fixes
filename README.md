@@ -125,6 +125,6 @@ Safari on iOS 27.2, iPhone 18 Pro Simulator, address bar at the bottom, portrait
 
 Known limit: in landscape with the keyboard open and several tabs, Safari leaves almost no room for the page. Dialogs are cut off until the keyboard closes.
 
-## Photos
+## License
 
-The demo photos are from Unsplash. See the [photo credits](public/images/CREDITS.md).
+The code is under the [MIT License](LICENSE). The demo photos are from Unsplash, under its own license. See the [photo credits](public/images/CREDITS.md).
