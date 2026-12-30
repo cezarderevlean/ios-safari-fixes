@@ -1,5 +1,7 @@
 # iOS Safari fixes for mobile web apps
 
+**[Open the live demo](https://safari-fix.themotif.app)** in Safari on an iPhone.
+
 Tested fixes for the places where a web app and iOS Safari's own controls collide: a fixed bottom navigation bar, modal overlays, and the on-screen keyboard. They target the Liquid Glass Safari, where the page shows through behind the status bar and the bottom toolbar.
 
 Everything reusable is in two files with no dependencies:
@@ -112,6 +114,8 @@ To take a single fix, copy the section with its number. Fixes 2, 4, 5 and 6 need
 - `closedby="any"` on the dialog. This Safari does not support it yet.
 
 ## Run the demo
+
+Open [safari-fix.themotif.app](https://safari-fix.themotif.app) on an iPhone, or run it locally:
 
 ```bash
 python3 -m http.server 3001 --directory public
