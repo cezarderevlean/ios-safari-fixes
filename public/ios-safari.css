@@ -1,0 +1,137 @@
+/* iOS Safari fixes for a fixed bottom bar, dialogs and the keyboard.
+   Copy this file with ios-safari.js. Numbers match README.md.
+
+   Markup: one .bottom-bar, native <dialog> opened with showModal(), and
+   <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"> */
+
+:root {
+  --page: #fff; /* page background */
+  --bar: #245bec; /* bottom bar background, opaque */
+  --shade: #091020; /* overlay color */
+  --dim: 44%; /* overlay strength */
+  --fade: 0.13s linear; /* matches Safari's own toolbar fade */
+  --bar-height: calc(68px + env(safe-area-inset-bottom));
+  --gap: 12px; /* space around dialogs */
+}
+
+/* 1. Bottom bar. Safari paints the area behind its toolbar with the background
+   color of the element fixed to the bottom edge, so give the bar an opaque one. */
+html {
+  background: var(--page);
+  scroll-padding-bottom: var(--bar-height);
+}
+.bottom-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 4;
+  box-sizing: border-box;
+  height: var(--bar-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bar);
+}
+
+/* 2. Dialog overlay. Anything full-screen above the bar, including a
+   transparent ::backdrop, makes Safari keep the old toolbar color. So there is
+   no ::backdrop: the page overlay sits below the bar and the bar has its own.
+   Safari does not blend overlays into the areas it paints, so the bar (toolbar)
+   and the root (status bar) take the mixed color. */
+dialog::backdrop {
+  display: none;
+}
+html:has(dialog[open]) {
+  background: color-mix(in srgb, var(--shade) var(--dim), var(--page));
+}
+html:has(dialog[open]) .bottom-bar {
+  background: color-mix(in srgb, var(--shade) var(--dim), var(--bar));
+}
+/* 100lvh taller than the screen on both ends, to reach behind the status bar. */
+body::before,
+body::after,
+.bottom-bar::before,
+.bottom-bar::after {
+  content: "";
+  position: fixed;
+  inset: -100lvh 0;
+  pointer-events: none;
+}
+.bottom-bar::before,
+.bottom-bar::after {
+  position: absolute;
+  inset: 0;
+}
+/* The normal colors, kept under the overlays. */
+body::before {
+  z-index: -1;
+  background: var(--page);
+}
+.bottom-bar::before {
+  z-index: -1;
+  background: var(--bar);
+}
+/* The overlays. */
+body::after,
+.bottom-bar::after {
+  z-index: 3;
+  background: color-mix(in srgb, var(--shade) var(--dim), transparent);
+  opacity: 0;
+}
+html:has(dialog[open]) :is(body, .bottom-bar)::after {
+  opacity: 1;
+}
+
+/* 3. Overlay timing. Safari fades its toolbar over about 100ms and cannot be
+   told not to. Fade the overlays with it. Never fade the bar's own background:
+   Safari chases every step and falls behind. */
+html {
+  transition: background-color var(--fade);
+}
+body::after,
+.bottom-bar::after {
+  transition: opacity var(--fade);
+}
+
+/* 4. Dialog size. Stay above the bar, or above the keyboard while it is open.
+   ios-safari.js sets --visible-top and --visible-height. A dialog with a field
+   starts at the top, or Safari pans the page to reveal the field. */
+dialog {
+  --room: min(var(--visible-height, 100%), 100% - var(--bar-height));
+  box-sizing: border-box;
+  inset: 0 0 var(--bar-height);
+  margin: auto;
+  max-height: calc(var(--room) - 2 * var(--gap));
+}
+dialog:has(input, textarea) {
+  inset: calc(var(--visible-top, 0px) + var(--gap)) 0 auto;
+}
+@media (max-height: 500px) {
+  /* Landscape is too short for both, so cover the bar. */
+  dialog {
+    --room: var(--visible-height, 100%);
+    inset: 0;
+  }
+}
+
+/* 5. Page behind a dialog. overflow: hidden does not stop Safari panning while
+   the keyboard is open, so ios-safari.js also cancels the drag. Give the part
+   of the dialog that scrolls the class .scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog .scroll,
+dialog.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 6. Page field. Hide the bar while the keyboard is open, or it floats over
+   the page as Safari pans. */
+html.keyboard:not(:has(dialog[open])) .bottom-bar {
+  display: none;
+}
+
+/* 7. Focus zoom. Safari zooms into fields with text smaller than 16px. */
+input,
+textarea,
+select {
+  font-size: max(16px, 1em);
+}

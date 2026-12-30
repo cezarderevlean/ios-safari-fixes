@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roam</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ios-safari.css">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="ios-safari.js"></script>
+<script type="module" src="demo.js"></script>
+
+<svg style="display: none">
+  <symbol id="logo" viewBox="0 0 24 24"><path d="M2 19 10 4l5 9 3-5 5 11H2M10 19l5-6"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2.5 5.5L8 16l2.5-5.5Z"/></symbol>
+  <symbol id="peak" viewBox="0 0 24 24"><path d="M9 3 2 17h14zM14 9l3-4 6 12h-4M2 21h20"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 9q3-4 6 0t6 0 7 0M2 15q3-4 6 0t6 0 7 0"/></symbol>
+  <symbol id="tree" viewBox="0 0 24 24"><path d="m12 2-7 9h3l-5 7h18l-5-7h3zM12 18v4"/></symbol>
+</svg>
+
+<main>
+  <header>
+    <span class="brand"><svg><use href="#logo"/></svg>Roam</span>
+    <button class="round" id="open-search" aria-label="Search"><svg><use href="#find"/></svg></button>
+  </header>
+  <h1></h1>
+  <input aria-label="Trip note" placeholder="Add a trip note…" enterkeyhint="done">
+  <div id="feed"></div>
+</main>
+
+<nav class="bottom-bar" aria-label="Primary">
+  <a href="#explore"><svg><use href="#compass"/></svg>Explore</a>
+  <a href="#mountains"><svg><use href="#peak"/></svg>Mountains</a>
+  <a href="#water"><svg><use href="#wave"/></svg>Water</a>
+  <a href="#land"><svg><use href="#tree"/></svg>Land</a>
+</nav>
+
+<dialog id="search-dialog" aria-label="Search">
+  <div class="search-row">
+    <input type="search" aria-label="Search places" placeholder="Search places" enterkeyhint="search" autocorrect="off" spellcheck="false" autofocus>
+    <form method="dialog"><button class="round" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  </div>
+  <div id="results" class="scroll"></div>
+</dialog>
+
+<dialog id="place-dialog" class="scroll" aria-labelledby="place-title" autofocus>
+  <form method="dialog"><button class="round" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <img alt="">
+  <h2 id="place-title"></h2>
+  <small></small>
+  <p></p>
+</dialog>
+</html>
