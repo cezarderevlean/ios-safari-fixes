@@ -125,6 +125,15 @@ header {
 #feed img {
   border-radius: 20px;
 }
+footer {
+  margin-top: 32px;
+  font-size: 14px;
+  text-align: center;
+  color: #626979;
+}
+footer a {
+  color: var(--bar);
+}
 
 .bottom-bar {
   display: flex;
